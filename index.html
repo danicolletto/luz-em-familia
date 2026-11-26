@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luz em Família — Evangelho no Lar</title>
+<!-- Peças que transformam a página em app instalável (PWA) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2D1B4E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luz em Família">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --roxo:      #2D1B4E;
+  --roxo-m:    #4A2F7A;
+  --ouro:      #C8A84B;
+  --ouro-c:    #E8CB7A;
+  --creme:     #FAF7F0;
+  --creme-e:   #EEE8DA;
+  --branco:    #FFFFFF;
+  --txt:       #1A1A2E;
+  --txt-m:     #4A4560;
+  --verde:     #2d6a4f;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Lato',sans-serif; background:var(--creme); color:var(--txt); min-height:100vh; }
+
+/* ── HEADER ── */
+.hdr {
+  background: linear-gradient(160deg, #1a0a30 0%, var(--roxo) 50%, #5a2d8a 100%);
+  padding: 36px 20px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hdr::before {
+  content:'';
+  position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+  width:360px; height:360px;
+  background: radial-gradient(circle, rgba(200,168,75,.18) 0%, transparent 65%);
+  pointer-events:none;
+}
+.estrela { font-size:26px; color:var(--ouro); display:block; margin-bottom:6px; animation:pulsar 3.5s ease-in-out infinite; }
+@keyframes pulsar { 0%,100%{opacity:.7;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+.hdr h1 { font-family:'Playfair Display',serif; font-size:24px; color:var(--branco); letter-spacing:.5px; line-height:1.3; }
+.hdr .subtit { color:var(--ouro-c); font-size:11px; font-weight:300; margin-top:5px; letter-spacing:3px; text-transform:uppercase; }
+.data-badge {
+  display:inline-block; margin-top:12px;
+  background:rgba(200,168,75,.18); border:1px solid rgba(200,168,75,.35);
+  color:var(--ouro-c); font-size:11.5px; padding:4px 16px; border-radius:20px; letter-spacing:.5px;
+}
+
+/* ── ABAS ETAPAS ── */
+.tabs {
+  display:flex; background:var(--roxo);
+  overflow-x:auto; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  flex:1 0 auto; min-width:64px; padding:10px 12px 8px;
+  background:none; border:none; border-bottom:3px solid transparent;
+  color:rgba(255,255,255,.4); font-family:'Lato',sans-serif;
+  font-size:9.5px; font-weight:700; letter-spacing:.6px;
+  text-transform:uppercase; cursor:pointer; transition:all .2s;
+  text-align:center; line-height:1.4;
+}
+.tab .n { display:block; font-size:15px; font-weight:300; color:rgba(255,255,255,.3); margin-bottom:1px; }
+.tab.on { color:var(--ouro-c); border-bottom-color:var(--ouro); }
+.tab.on .n { color:var(--ouro); }
+.tab:hover:not(.on) { color:rgba(255,255,255,.65); }
+
+/* ── CONTEÚDO ── */
+.wrap { padding:0 15px 110px; max-width:620px; margin:0 auto; }
+.sec { display:none; }
+.sec.on { display:block; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--branco); border-radius:16px;
+  padding:20px 18px; margin-top:18px;
+  box-shadow:0 2px 18px rgba(45,27,78,.07);
+}
+.ctit {
+  font-family:'Playfair Display',serif; font-size:16px;
+  color:var(--roxo); margin-bottom:12px;
+  display:flex; align-items:center; gap:7px;
+}
+
+/* ── ORAÇÕES ── */
+.oracao {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:15.5px; line-height:1.9; color:var(--txt-m);
+}
+.oracao strong { font-style:normal; color:var(--roxo); font-weight:600; }
+.linha { width:36px; height:2px; background:var(--ouro); margin:14px 0; }
+
+/* ── PENSAMENTO HERO ── */
+.hero {
+  background:linear-gradient(155deg,#1a0a30,var(--roxo));
+  border-radius:16px; padding:26px 20px;
+  margin-top:18px; text-align:center; position:relative; overflow:hidden;
+}
+.hero::before { content:'✦'; position:absolute; top:8px; left:50%; transform:translateX(-50%); font-size:11px; color:var(--ouro); opacity:.5; }
+.hero .frase {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:16.5px; color:rgba(255,255,255,.92); line-height:1.85; margin-top:6px;
+}
+.hero .aut { margin-top:14px; font-size:11px; font-weight:700; letter-spacing:2px; color:var(--ouro); text-transform:uppercase; }
+
+/* ── LEITURA ── */
+.fonte-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  background:var(--creme-e); border-left:3px solid var(--ouro);
+  padding:5px 11px; border-radius:0 7px 7px 0;
+  font-size:10.5px; font-weight:700; color:var(--roxo-m);
+  letter-spacing:.4px; text-transform:uppercase; margin-bottom:12px;
+}
+.trecho {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:15.5px; line-height:1.9; color:var(--txt-m);
+  padding:16px 16px 12px; background:var(--creme);
+  border-radius:10px; position:relative;
+}
+.trecho::before {
+  content:'\201C'; font-size:55px; color:var(--ouro); opacity:.25;
+  position:absolute; top:-8px; left:8px; line-height:1;
+  font-family:'Playfair Display',serif;
+}
+.trecho p { padding-top:10px; }
+.meditacao {
+  display:flex; gap:10px; align-items:flex-start;
+  background:linear-gradient(90deg,rgba(200,168,75,.08),transparent);
+  border-left:3px solid var(--ouro);
+  padding:11px 13px; border-radius:0 10px 10px 0; margin-top:13px;
+}
+.meditacao .ico { font-size:18px; padding-top:1px; }
+.meditacao p { font-size:13.5px; color:var(--txt-m); line-height:1.6; font-style:italic; }
+
+/* ── REFLEXÃO ── */
+.rfx {
+  background:linear-gradient(135deg,var(--roxo) 0%,var(--roxo-m) 100%);
+  border-radius:16px; padding:24px 20px; margin-top:18px;
+  position:relative; overflow:hidden;
+}
+.rfx::after { content:'✦'; position:absolute; bottom:-18px; right:8px; font-size:90px; color:rgba(200,168,75,.06); }
+.rfx .ctit { color:var(--ouro-c); margin-bottom:10px; }
+.rfx-txt {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:15.5px; line-height:1.88; color:rgba(255,255,255,.9);
+}
+.rfx-aut { font-size:11px; font-weight:700; letter-spacing:1.5px; color:var(--ouro); margin-top:14px; text-transform:uppercase; }
+
+/* ── PERGUNTAS ── */
+.perg {
+  display:flex; gap:12px; align-items:flex-start;
+  padding:13px 0; border-bottom:1px solid var(--creme-e);
+}
+.perg:last-child { border-bottom:none; }
+.perg-n {
+  width:26px; height:26px; min-width:26px;
+  background:var(--creme-e); border:1.5px solid var(--ouro);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:11.5px; font-weight:700; color:var(--ouro); margin-top:2px;
+}
+.perg-t { font-size:14px; line-height:1.65; color:var(--txt-m); }
+
+/* ── FLUIDIFICAÇÃO ── */
+.copo-wrap { text-align:center; padding:18px 0 8px; }
+.copo { font-size:46px; display:block; animation:flutuar 4s ease-in-out infinite; }
+@keyframes flutuar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.copo-desc {
+  font-size:13.5px; color:var(--txt-m); line-height:1.75;
+  font-style:italic; max-width:270px; margin:0 auto;
+}
+
+/* ── DETALHES ── */
+.det { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--creme-e); font-size:13.5px; }
+.det:last-child { border-bottom:none; }
+.det .lb { color:var(--txt-m); }
+.det .vl { font-weight:700; color:var(--roxo); }
+
+/* ── HISTÓRICO ── */
+.hist { display:flex; align-items:center; gap:11px; padding:11px 0; border-bottom:1px solid var(--creme-e); }
+.hist:last-child { border-bottom:none; }
+.hist-dot { width:7px; height:7px; min-width:7px; border-radius:50%; background:var(--ouro); }
+.hist-data { font-size:11px; color:var(--txt-m); min-width:58px; }
+.hist-tema { font-size:13px; color:var(--txt); }
+
+/* ── BOTÕES ── */
+.btn {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; margin-top:14px; padding:13px;
+  background:linear-gradient(90deg,var(--roxo),var(--roxo-m));
+  color:var(--ouro-c); border:none; border-radius:12px;
+  font-family:'Lato',sans-serif; font-size:13px; font-weight:700;
+  letter-spacing:.8px; text-transform:uppercase; cursor:pointer;
+  transition:opacity .2s, transform .1s;
+}
+.btn:hover { opacity:.9; }
+.btn:active { transform:scale(.98); }
+.btn-sec {
+  background:var(--creme-e); color:var(--roxo-m);
+  border:1.5px solid var(--ouro);
+}
+.btn-ok { background:linear-gradient(90deg,#2d6a4f,#40916c); }
+
+/* ── LABEL SEÇÃO ── */
+.s-lab { font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--ouro); margin-top:22px; margin-bottom:3px; }
+.s-tit { font-family:'Playfair Display',serif; font-size:21px; color:var(--roxo); }
+.s-sub { font-size:12px; color:var(--txt-m); font-weight:300; }
+
+/* ── MÚSICA ── */
+.mus { display:flex; align-items:center; gap:13px; background:var(--creme); border-radius:11px; padding:13px; margin-top:10px; }
+.mus-ic { font-size:26px; }
+.mus-ti { font-size:13.5px; font-weight:700; color:var(--roxo); }
+.mus-st { font-size:12px; color:var(--txt-m); margin-top:2px; line-height:1.5; }
+
+/* ── TEXTAREA ── */
+textarea {
+  width:100%; border:none; background:var(--creme);
+  border-radius:10px; padding:13px;
+  font-family:'Lato',sans-serif; font-size:14px;
+  color:var(--txt); resize:vertical; min-height:88px; outline:none;
+}
+
+/* ── RODAPÉ NAV ── */
+.foot {
+  position:fixed; bottom:0; left:0; right:0;
+  background:var(--branco); border-top:1px solid var(--creme-e);
+  display:flex; justify-content:space-between; padding:8px 16px 14px; gap:4px;
+}
+.fnav {
+  flex:1; padding:8px 4px; background:none; border:none;
+  border-radius:10px; font-family:'Lato',sans-serif;
+  font-size:9.5px; font-weight:700; letter-spacing:.4px;
+  color:var(--txt-m); cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  text-transform:uppercase; transition:all .2s;
+}
+.fnav .fi { font-size:18px; }
+.fnav.on { color:var(--roxo); background:rgba(45,27,78,.06); }
+.fnav:hover:not(.on) { background:var(--creme); }
+
+/* ── PROGRESS BAR ── */
+.prog-wrap { background:rgba(200,168,75,.15); height:3px; }
+.prog-bar { height:3px; background:var(--ouro); transition:width .4s ease; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <span class="estrela">✦</span>
+  <h1>Evangelho no Lar</h1>
+  <p class="subtit">Um momento de luz em família</p>
+  <div class="data-badge" id="dataBadge">—</div>
+</div>
+
+<!-- PROGRESSO -->
+<div class="prog-wrap"><div class="prog-bar" id="progBar" style="width:20%"></div></div>
+
+<!-- ABAS -->
+<nav class="tabs" id="tabs">
+  <button class="tab on" onclick="ir(0,this)"><span class="n">1</span>Abertura</button>
+  <button class="tab"    onclick="ir(1,this)"><span class="n">2</span>Leitura</button>
+  <button class="tab"    onclick="ir(2,this)"><span class="n">3</span>Reflexão</button>
+  <button class="tab"    onclick="ir(3,this)"><span class="n">4</span>Comentários</button>
+  <button class="tab"    onclick="ir(4,this)"><span class="n">5</span>Encerramento</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════
+     ETAPA 1 — ABERTURA
+═══════════════════════════════════════ -->
+<section class="sec on" id="s0">
+
+  <div class="s-lab">Etapa 1 de 5</div>
+  <div class="s-tit">Abertura</div>
+  <div class="s-sub">Prepare o coração e convide os benfeitores</div>
+
+  <div class="hero">
+    <div class="frase" id="pens-frase"></div>
+    <div class="aut"   id="pens-aut"></div>
+  </div>
+  <button class="btn" onclick="novaInspiracao()">✦ &nbsp;Nova inspiração para hoje</button>
+
+  <div class="card">
+    <div class="ctit">🙏 Oração de abertura</div>
+    <div class="oracao" id="oracao-ab"></div>
+    <div class="linha"></div>
+    <button class="btn btn-sec" onclick="novaOracao()">🔄 &nbsp;Outra oração</button>
+  </div>
+
+  <div class="card">
+    <div class="ctit">🎵 Preparação do ambiente</div>
+    <div class="mus">
+      <div class="mus-ic">🎼</div>
+      <div>
+        <div class="mus-ti">Música instrumental suave</div>
+        <div class="mus-st">Coloque uma melodia calma por 5 minutos antes de começar. Depois, silêncio.</div>
+      </div>
+    </div>
+    <div class="mus">
+      <div class="mus-ic">💧</div>
+      <div>
+        <div class="mus-ti">Copos de água</div>
+        <div class="mus-st">Posicione-os sobre a mesa antes de iniciar, com uma prece silenciosa e intencional.</div>
+      </div>
+    </div>
+    <div class="mus">
+      <div class="mus-ic">🕯️</div>
+      <div>
+        <div class="mus-ti">Luz e intenção</div>
+        <div class="mus-st">Se possível, acenda uma vela. Ela lembra que este momento é diferente dos outros.</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="ir(1, document.querySelectorAll('.tab')[1])" style="margin-top:18px;">
+    Ir para a Leitura →
+  </button>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     ETAPA 2 — LEITURA
+═══════════════════════════════════════ -->
+<section class="sec" id="s1">
+
+  <div class="s-lab">Etapa 2 de 5</div>
+  <div class="s-tit">Leitura</div>
+  <div class="s-sub">Trecho sorteado para este Evangelho</div>
+
+  <div id="leitura-bloco"></div>
+
+  <button class="btn" onclick="novaLeitura()">📖 &nbsp;Sortear outra leitura</button>
+
+  <div class="card">
+    <div class="ctit">⏱ Sugestão de ritmo</div>
+    <div class="det"><span class="lb">Velocidade</span><span class="vl">Devagar, com pausas</span></div>
+    <div class="det"><span class="lb">Trechos marcantes</span><span class="vl">Releia até 2 vezes</span></div>
+    <div class="det"><span class="lb">Silêncio após a leitura</span><span class="vl">2 a 3 minutos</span></div>
+  </div>
+
+  <button class="btn" onclick="ir(2, document.querySelectorAll('.tab')[2])" style="margin-top:18px;">
+    Ir para a Reflexão →
+  </button>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     ETAPA 3 — REFLEXÃO
+═══════════════════════════════════════ -->
+<section class="sec" id="s2">
+
+  <div class="s-lab">Etapa 3 de 5</div>
+  <div class="s-tit">Reflexão</div>
+  <div class="s-sub">Vozes que atravessam o tempo</div>
+
+  <div class="rfx" id="rfx-bloco"></div>
+
+  <button class="btn" onclick="novaReflexao()">✦ &nbsp;Outra reflexão</button>
+
+  <div class="card">
+    <div class="ctit">🌿 Momento de silêncio</div>
+    <p style="font-size:14px;color:var(--txt-m);line-height:1.75;font-style:italic;">
+      Após ler, fechem os olhos por alguns minutos.<br>
+      Não é preciso analisar — apenas sentir.<br>
+      Deixem as palavras assentar em silêncio.
+    </p>
+  </div>
+
+  <button class="btn" onclick="ir(3, document.querySelectorAll('.tab')[3])" style="margin-top:18px;">
+    Ir para os Comentários →
+  </button>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     ETAPA 4 — COMENTÁRIOS
+═══════════════════════════════════════ -->
+<section class="sec" id="s3">
+
+  <div class="s-lab">Etapa 4 de 5</div>
+  <div class="s-tit">Comentários</div>
+  <div class="s-sub">Perguntas para abrir o coração</div>
+
+  <div class="card">
+    <div class="ctit">💬 Perguntas desta semana</div>
+    <div id="pergs-bloco"></div>
+    <button class="btn btn-sec" onclick="novasPerguntas()" style="margin-top:14px;">🔄 &nbsp;Outras perguntas</button>
+  </div>
+
+  <div class="card">
+    <div class="ctit">📝 Registro do Evangelho</div>
+    <textarea id="anotacao" placeholder="Anote aqui um pensamento, uma percepção ou algo que ficou desta reunião..." oninput="salvar()"></textarea>
+    <div style="font-size:11px;color:var(--txt-m);margin-top:6px;">💾 Salvo automaticamente</div>
+  </div>
+
+  <div class="card">
+    <div class="ctit">💡 Para o diálogo</div>
+    <p style="font-size:14px;color:var(--txt-m);line-height:1.75;">
+      Não há resposta certa. O valor está em partilhar com sinceridade.
+      Ouçam um ao outro sem pressa — às vezes a maior luz vem de uma palavra simples dita com o coração.
+    </p>
+  </div>
+
+  <button class="btn" onclick="ir(4, document.querySelectorAll('.tab')[4])" style="margin-top:18px;">
+    Ir para o Encerramento →
+  </button>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     ETAPA 5 — ENCERRAMENTO
+═══════════════════════════════════════ -->
+<section class="sec" id="s4">
+
+  <div class="s-lab">Etapa 5 de 5</div>
+  <div class="s-tit">Encerramento</div>
+  <div class="s-sub">Bênção, fluidificação e gratidão</div>
+
+  <div class="card">
+    <div class="ctit">🙏 Oração de encerramento</div>
+    <div class="oracao" id="oracao-enc"></div>
+    <div class="linha"></div>
+    <button class="btn btn-sec" onclick="novaOracaoEnc()">🔄 &nbsp;Outra oração de encerramento</button>
+  </div>
+
+  <div class="card">
+    <div class="ctit">💧 Fluidificação da água</div>
+    <div class="copo-wrap">
+      <span class="copo">🥛</span>
+      <p class="copo-desc">
+        Ao beberem a água, façam-no com consciência e gratidão.
+        Não é um ritual automático — é um ato de fé. Sintam que estão recebendo a bênção que pediram.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctit">📅 Registrar este Evangelho</div>
+    <div class="det"><span class="lb">Data</span><span class="vl" id="reg-data">—</span></div>
+    <div class="det"><span class="lb">Leitura realizada</span><span class="vl" id="reg-leit">—</span></div>
+    <button class="btn" id="btn-reg" onclick="registrar()">✦ &nbsp;Registrar e encerrar</button>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#1a0a30,var(--roxo));color:white;">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.85;color:rgba(255,255,255,.9);text-align:center;">
+      "Que esta semana seja vivida com a leveza de quem já buscou luz e a encontrou."
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--ouro);text-transform:uppercase;">— Emmanuel</div>
+  </div>
+
+  <div class="card">
+    <div class="ctit">📜 Histórico</div>
+    <div id="hist-bloco">
+      <p style="font-size:13px;color:var(--txt-m);font-style:italic;">
+        Nenhum registro ainda. Após o primeiro Evangelho, o histórico aparecerá aqui.
+      </p>
+    </div>
+  </div>
+
+</section>
+</div><!-- /wrap -->
+
+<!-- RODAPÉ -->
+<div class="foot">
+  <button class="fnav on" onclick="ir(0,this)" id="fn0"><span class="fi">🌟</span>Abertura</button>
+  <button class="fnav"    onclick="ir(1,this)" id="fn1"><span class="fi">📖</span>Leitura</button>
+  <button class="fnav"    onclick="ir(2,this)" id="fn2"><span class="fi">✦</span>Reflexão</button>
+  <button class="fnav"    onclick="ir(3,this)" id="fn3"><span class="fi">💬</span>Comentários</button>
+  <button class="fnav"    onclick="ir(4,this)" id="fn4"><span class="fi">🙏</span>Encerrar</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DADOS
+// ═══════════════════════════════════════
+
+const PENSAMENTOS = [
+  { f:"A oração é o respirar da alma. Quem ora com o coração não pede — oferece.", a:"Emmanuel (Francisco Cândido Xavier)" },
+  { f:"Não te preocupes com o amanhã: cada dia tem o seu aprendizado. Vive o momento com amor e atenção.", a:"Emmanuel" },
+  { f:"A paz interior é o maior bem que podemos cultivar. Quando a encontramos, a oferecemos ao mundo sem precisar de palavras.", a:"Bezerra de Menezes" },
+  { f:"O sofrimento é o livro que o espírito abre quando precisa crescer além das palavras.", a:"Chico Xavier" },
+  { f:"Antes de cobrar bondade do mundo, certifique-se de que está sendo bom você mesmo.", a:"Allan Kardec" },
+  { f:"Cada pensamento de amor lançado ao universo é uma onda cujas margens você jamais verá — mas que chegam.", a:"Bezerra de Menezes" },
+  { f:"A generosidade não empobrece — é o único investimento que rende em todas as dimensões da vida.", a:"Chico Xavier" },
+  { f:"A humildade não é fraqueza. É a coragem de reconhecer que ainda há muito a aprender.", a:"Emmanuel" },
+  { f:"Quando servimos com alegria, não damos apenas o que temos — damos o que somos.", a:"Bezerra de Menezes" },
+  { f:"Não existe amor pequeno. Qualquer gesto de amor, por simples que pareça, é eterno.", a:"Chico Xavier" },
+  { f:"A gratidão é a mais bela flor que a alma pode oferecer a Deus — porque nasce espontânea, sem pedido.", a:"Emmanuel" },
+  { f:"Aquele que perdoa liberta dois prisioneiros: o outro — e ele mesmo.", a:"Bezerra de Menezes" },
+  { f:"A fé não exige que você enxergue o caminho todo. Exige apenas que você dê o próximo passo.", a:"Chico Xavier" },
+  { f:"O amor que expressamos hoje é o que encontraremos amanhã, em formas que não esperávamos.", a:"Emmanuel" },
+];
+
+const ORACOES_AB = [
+  `Pai, nosso Deus amoroso,<br><br>
+  Reunimo-nos neste lar com humildade e gratidão, buscando Tua luz e a presença dos espíritos benfeitores que, por Tua graça, velam por nós.<br><br>
+  Que esta hora seja de elevação sincera. Afasta de nossas mentes os pensamentos inquietos e abre nossos corações para receber o que vier em nome do Bem.<br><br>
+  Guia nossas palavras, inspira nossos pensamentos, e que ao final desta reunião sejamos melhores do que quando começamos.<br><br>
+  <strong>Em nome do Bem, do Amor e da Verdade. Amém.</strong>`,
+
+  `Pai,<br><br>
+  Com amor e confiança nos aproximamos de Ti. Este lar é Teu, estes corações são Teus.<br><br>
+  Pedimos que os mensageiros do Bem venham participar conosco desta hora. Que sua presença nos eleve, inspire e conforte.<br><br>
+  Que cada palavra que lermos hoje plante algo verdadeiro dentro de nós — e que esse fruto apareça em nossas ações durante a semana que se inicia.<br><br>
+  <strong>Com fé, abrimos este Evangelho. Amém.</strong>`,
+
+  `Senhor Deus,<br><br>
+  Há momentos em que as palavras não chegam — e esta prece começa assim, no silêncio da gratidão.<br><br>
+  Obrigado por este lar. Obrigado pela companhia. Obrigado pela saúde de continuar buscando o Bem, a cada semana, a cada Evangelho.<br><br>
+  Que os espíritos benfeitores que nos acompanham hoje sintam a sinceridade deste encontro e somem suas vibrações às nossas.<br><br>
+  <strong>Em paz, abrimos este momento. Amém.</strong>`,
+
+  `Meu Deus,<br><br>
+  Antes de qualquer palavra, antes de qualquer leitura, quero simplesmente estar aqui — presente, quieto, disponível.<br><br>
+  Que as preocupações do dia fiquem do lado de fora desta hora. Que o que entra neste espaço seja apenas luz, amor e aprendizado.<br><br>
+  Envia, por Tua misericórdia, os espíritos que nos guardam e que nos ensinam. Que eles se façam sentir no calor que vai crescendo em nosso peito enquanto lemos e conversamos.<br><br>
+  <strong>Seja feita a Tua vontade. Amém.</strong>`,
+];
+
+const ORACOES_ENC = [
+  `Pai bondoso,<br><br>
+  Agradecemos por esta hora de paz que partilhamos em Teu nome. Que a luz que acendemos juntos aqui permaneça em nossos corações durante toda a semana.<br><br>
+  Pedimos a Tua bênção para este lar — que entre aqui somente o bem, que saiam daqui somente amor e luz.<br><br>
+  Abençoa estes copos de água. Que ao bebê-la, carreguemos em nós algo do que recebemos hoje — cura, paz, fortaleza.<br><br>
+  <strong>Com amor, com fé e com gratidão, em Teu nome. Amém.</strong>`,
+
+  `Senhor,<br><br>
+  Encerramos este momento com o mesmo espírito com que o começamos: em paz e gratidão.<br><br>
+  Que tudo o que foi dito e sentido aqui continue a trabalhar silenciosamente em nós. Que nos tornemos, dia após dia, mais fiéis aos ensinamentos que tanto amamos.<br><br>
+  Guardai este lar, ó Pai. Que seus moradores durmam com tranquilidade e acordem renovados para servir.<br><br>
+  <strong>Amém. Assim seja.</strong>`,
+
+  `Obrigado, Pai.<br><br>
+  Obrigado pelos espíritos que nos acompanharam nesta hora. Obrigado pelas palavras que iluminaram nosso caminho hoje.<br><br>
+  Levamos conosco não apenas os ensinamentos, mas a memória deste momento juntos — e ela nos fortalecerá nos dias difíceis.<br><br>
+  Que a água que aqui bênçoamos nos lembre, cada vez que a tocarmos esta semana, do Teu amor e da Tua presença em nossas vidas.<br><br>
+  <strong>Em paz, em amor, em luz. Amém.</strong>`,
+];
+
+const LEITURAS = [
+  {
+    fonte:"Emmanuel · No Mundo Maior",
+    titulo:"O valor do tempo",
+    texto:"O tempo é o capital que o Criador entrega a cada espírito para que o invista na própria evolução. Não existe tempo perdido em absoluto — existe tempo que ainda não foi compreendido. Cada dia vivido em amor, em serviço, em esforço honesto, é um dia que pertencerá para sempre ao nosso patrimônio espiritual, independente de como o mundo o avalie.",
+    medit:"Que fiz hoje com o tempo que recebi?"
+  },
+  {
+    fonte:"Chico Xavier · Caminho, Verdade e Vida",
+    titulo:"A voz da consciência",
+    texto:"A consciência não é um juiz que nos condena — é um guia que nos orienta. Quando ela fala e a ignoramos, não se cala: vai fundo, onde nenhum barulho do mundo chega. Aprende a ouvi-la com carinho, como se ouvirias um amigo que diz verdades difíceis porque te ama.",
+    medit:"Tem alguma voz interior que tenho ignorado?"
+  },
+  {
+    fonte:"Bezerra de Menezes · A Loucura de Cruz",
+    titulo:"Servir como forma de cura",
+    texto:"Não existe remédio mais completo do que o serviço ao próximo. Quando nos voltamos para o outro com genuína intenção de ajudar, algo se cura em nós também — uma ferida que nem sabíamos que tínhamos. O amor dado com liberdade retorna sempre multiplicado, em formas que muitas vezes não reconhecemos como resposta.",
+    medit:"Quando foi a última vez que servi alguém sem esperar nada?"
+  },
+  {
+    fonte:"Allan Kardec · O Evangelho Segundo o Espiritismo",
+    titulo:"Bem-aventurados os de coração puro",
+    texto:"A pureza do coração não é ausência de falhas — é a honestidade de reconhecê-las. O coração puro não é o que nunca errou, mas o que não se esconde dos próprios erros e deles extrai lição. É o coração que prefere a verdade, mesmo quando ela dói, ao conforto de uma mentira que não sustenta.",
+    medit:"Em que área da minha vida preciso de mais honestidade comigo mesmo?"
+  },
+  {
+    fonte:"Emmanuel · Fonte Viva",
+    titulo:"O amor como escolha diária",
+    texto:"Amar não é apenas sentimento — é decisão que se renova a cada amanhecer. Há dias em que o amor precisa de esforço consciente: escolher a paciência quando a irritação vem primeiro, escolher o perdão quando o orgulho resiste, escolher o silêncio quando a palavra feriria. Nesses dias, o amor que escolhemos vale mais do que o amor que apenas sentimos.",
+    medit:"Onde, esta semana, precisei escolher amar?"
+  },
+  {
+    fonte:"Chico Xavier · Almas Irmãs",
+    titulo:"O encontro das almas",
+    texto:"Não há encontro por acaso. As almas que cruzam nosso caminho chegam como professores, como alunos ou como ambos ao mesmo tempo. Aquelas que nos perturbam são, muitas vezes, as que mais têm a nos ensinar — e nós a elas. O afeto construído com autenticidade atravessa o tempo, porque foi tecido não só na matéria, mas no espírito.",
+    medit:"Quem em minha vida eu preciso ver com outros olhos?"
+  },
+  {
+    fonte:"Emmanuel · Plenitude",
+    titulo:"A paz que o mundo não dá",
+    texto:"Há uma paz que não depende do que acontece ao redor. Ela nasce de dentro — da certeza de que Deus existe, de que somos amados, de que nada do que vivemos é sem propósito. Cultivar essa paz é o maior trabalho espiritual que um ser pode realizar. E ela não vem de uma vez: é construída tijolo a tijolo, dia após dia, prece após prece.",
+    medit:"O que está roubando minha paz nesta semana — e o que posso fazer com isso?"
+  },
+  {
+    fonte:"Bezerra de Menezes · Bezerra de Menezes, o Médico dos Pobres",
+    titulo:"A medicina do amor",
+    texto:"O corpo adoece quando a alma grita e não é ouvida. Muito do que chamamos de doença é, na raiz, solidão, mágoa acumulada ou amor reprimido que não encontrou saída. Cuidar de si, então, é também aprender a sentir — a dar nome ao que dói por dentro, a buscar ajuda sem vergonha, a receber amor sem culpa.",
+    medit:"Existe algo dentro de mim que precisa de cuidado e que tenho negligenciado?"
+  },
+  {
+    fonte:"Chico Xavier · Parnaso de Além-Túmulo",
+    titulo:"A vida continua",
+    texto:"A morte não desfaz o que o amor construiu. Ela apenas muda o endereço. Os que partiam não desaparecem — continuam seu caminho, como nós continuamos o nosso. E o amor que nos une não precisa da presença física para existir: ele é o único laço que permanece intacto através de todos os véus.",
+    medit:"Há alguém que partiu cuja lembrança me traz mais gratidão do que tristeza?"
+  },
+  {
+    fonte:"Allan Kardec · O Livro dos Espíritos",
+    titulo:"O livre-arbítrio",
+    texto:"O livre-arbítrio é o presente mais sério que Deus concedeu ao espírito. Com ele, cada um escreve a história da própria alma. Não há destino que nos prenda: há escolhas que fazemos a cada momento — e cada escolha, por menor que pareça, nos move em alguma direção. A responsabilidade é grande, mas também o é a liberdade.",
+    medit:"Que escolha tenho adiado — e o que ela diz sobre quem quero me tornar?"
+  },
+];
+
+const REFLEXOES = [
+  { t:"Somos viajantes numa estrada muito longa. Cada vida é um dia dessa viagem — e o que carregamos de um dia para o outro não é o dinheiro que ganhamos nem os títulos que acumulamos, mas o amor que demos e a sabedoria que construímos.", a:"Bezerra de Menezes" },
+  { t:"A maior revolução que um ser pode fazer não é externa — é interna. Quando mudamos por dentro, o mundo ao redor inevitavelmente muda. Não porque o mundo cedeu, mas porque nossos olhos aprenderam a vê-lo diferente.", a:"Emmanuel" },
+  { t:"Há uma força em cada ser humano que nenhuma circunstância pode destruir. Pode ser encoberta, adormecida, sufocada — mas está lá. É a centelha de Deus que cada um carrega. Quando a acendemos, nada mais tem o mesmo tamanho.", a:"Chico Xavier" },
+  { t:"Não existe caminho espiritual sem o outro. Todo o crescimento da alma passa, em algum momento, pela capacidade de suportar, compreender e finalmente amar aquele que parece mais difícil de amar.", a:"Emmanuel" },
+  { t:"A morte não é o fim — é uma troca de roupa. O que você é continua. O que você amou continua. O que você construiu no espírito continua. Só o que era supérfluo fica para trás.", a:"Bezerra de Menezes" },
+  { t:"Orar é falar com Deus. Meditar é deixar Deus falar. Há momentos em que o silêncio interior nos diz mais do que todas as palavras que proferimos em mil preces.", a:"Chico Xavier" },
+  { t:"A gratidão é a mais alta forma de oração porque não pede — reconhece. E quem reconhece o bem que já recebeu está preparado para receber ainda mais.", a:"Emmanuel" },
+  { t:"O perdão não é um presente que você dá a quem errou. É uma libertação que você concede a si mesmo. Enquanto guardarmos rancor, o outro segue seu caminho — e nós ficamos presos ao passado dele.", a:"Bezerra de Menezes" },
+  { t:"A humildade é a inteligência da alma. Ela reconhece que ainda há muito a aprender e, por isso, nunca para de crescer. O orgulho, ao contrário, acredita que já chegou — e, por isso, fica parado.", a:"Chico Xavier" },
+  { t:"A fé não é a certeza de que tudo correrá bem do jeito que queremos. A fé é a certeza de que tudo tem um sentido — mesmo quando esse sentido ainda não nos foi revelado.", a:"Emmanuel" },
+  { t:"Não há nada mais poderoso do que um ser humano que decidiu — verdadeiramente decidiu — ser bom. Não perfeito: bom. Com esforço, com recaídas, com recomeços. Essa decisão transforma tudo.", a:"Bezerra de Menezes" },
+  { t:"Cada pessoa que entra em nossa vida traz uma mensagem. Às vezes essa mensagem é clara, às vezes é cifrada. Mas a vida nunca manda visitas por acaso.", a:"Chico Xavier" },
+];
+
+const PERGUNTAS = [
+  [
+    "O trecho lido tocou em algo da minha vida atual? Que situação ele trouxe à memória?",
+    "Existe algo no meu dia a dia que está impedindo que eu viva o que acabei de ler?",
+    "Se eu tivesse que resumir este ensinamento em uma única ação para esta semana, qual seria?",
+  ],
+  [
+    "O que neste trecho é fácil de aceitar? O que ainda me oferece resistência?",
+    "Tem alguém na minha vida que eu poderia ajudar mais — e que este Evangelho me fez lembrar?",
+    "Como estou cuidando da minha vida espiritual fora deste momento semanal?",
+  ],
+  [
+    "Se alguém que amo estivesse passando por dificuldades, como este ensinamento poderia ajudá-lo?",
+    "Existe algo que aprendi quando jovem sobre espiritualidade que hoje vejo com outros olhos?",
+    "O que me faz sentir mais próximo de Deus no cotidiano — e o que me afasta?",
+  ],
+  [
+    "Este ensinamento me desafia em alguma área específica da minha vida?",
+    "Como eu viveria diferente esta semana se levasse este ensinamento a sério?",
+    "O que gostaria de lembrar desta reflexão daqui a um ano?",
+  ],
+  [
+    "Tem algo que preciso perdoar — em mim mesmo ou em outra pessoa — que este trecho tocou?",
+    "Como minha prática espiritual mudou ao longo dos anos? Para onde ela está indo?",
+    "Existe um hábito simples que eu poderia adotar esta semana para viver mais o que aprendi hoje?",
+  ],
+  [
+    "Que palavra ou frase do trecho lido ficou mais fortemente em mim? Por quê?",
+    "Há algo que tenho feito por hábito mas que perdeu o significado — e que este Evangelho me convida a resgatar?",
+    "Se eu pudesse passar apenas uma frase deste ensinamento para alguém que amo, qual seria?",
+  ],
+];
+
+// ═══════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════
+let iLeit = 0, iRfx = 0, iPergs = 0, iOracAb = 0, iOracEnc = 0, iPens = 0;
+let secAtual = 0;
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+function init() {
+  // data
+  const d = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('dataBadge').textContent = d.toLocaleDateString('pt-BR', opts);
+  document.getElementById('reg-data').textContent  = d.toLocaleDateString('pt-BR');
+
+  // sorteios iniciais aleatórios
+  iPens    = rnd(PENSAMENTOS.length);
+  iLeit    = rnd(LEITURAS.length);
+  iRfx     = rnd(REFLEXOES.length);
+  iPergs   = rnd(PERGUNTAS.length);
+  iOracAb  = rnd(ORACOES_AB.length);
+  iOracEnc = rnd(ORACOES_ENC.length);
+
+  renderPens(); renderLeit(); renderRfx(); renderPergs();
+  renderOracAb(); renderOracEnc(); renderHist();
+
+  // anotação salva
+  const saved = localStorage.getItem('evl_nota');
+  if (saved) document.getElementById('anotacao').value = saved;
+}
+
+function rnd(n) { return Math.floor(Math.random() * n); }
+function next(i, n) { return (i + 1) % n; }
+
+// ═══════════════════════════════════════
+// RENDERS
+// ═══════════════════════════════════════
+function renderPens() {
+  const p = PENSAMENTOS[iPens];
+  document.getElementById('pens-frase').textContent = `"${p.f}"`;
+  document.getElementById('pens-aut').textContent   = `— ${p.a}`;
+}
+
+function renderOracAb() {
+  document.getElementById('oracao-ab').innerHTML = ORACOES_AB[iOracAb];
+}
+
+function renderOracEnc() {
+  document.getElementById('oracao-enc').innerHTML = ORACOES_ENC[iOracEnc];
+}
+
+function renderLeit() {
+  const l = LEITURAS[iLeit];
+  document.getElementById('reg-leit').textContent = l.titulo;
+  document.getElementById('leitura-bloco').innerHTML = `
+    <div class="card" style="margin-top:18px;">
+      <div class="fonte-badge">📚 ${l.fonte}</div>
+      <div class="ctit" style="margin-bottom:8px;">${l.titulo}</div>
+      <div class="trecho"><p>${l.texto}</p></div>
+      <div class="meditacao">
+        <div class="ico">💡</div>
+        <p><em>Para meditar:</em> ${l.medit}</p>
+      </div>
+    </div>`;
+}
+
+function renderRfx() {
+  const r = REFLEXOES[iRfx];
+  document.getElementById('rfx-bloco').innerHTML = `
+    <div class="ctit"><span>✦</span> Palavra de Luz</div>
+    <div class="rfx-txt">"${r.t}"</div>
+    <div class="rfx-aut">— ${r.a}</div>`;
+}
+
+function renderPergs() {
+  const ps = PERGUNTAS[iPergs];
+  document.getElementById('pergs-bloco').innerHTML = ps.map((p, i) => `
+    <div class="perg">
+      <div class="perg-n">${i+1}</div>
+      <div class="perg-t">${p}</div>
+    </div>`).join('');
+}
+
+function renderHist() {
+  const h = JSON.parse(localStorage.getItem('evl_hist') || '[]');
+  const el = document.getElementById('hist-bloco');
+  if (!h.length) {
+    el.innerHTML = '<p style="font-size:13px;color:var(--txt-m);font-style:italic;">Nenhum registro ainda.</p>';
+    return;
+  }
+  el.innerHTML = h.slice(-6).reverse().map(x => `
+    <div class="hist">
+      <div class="hist-dot"></div>
+      <div class="hist-data">${x.d}</div>
+      <div class="hist-tema">${x.l}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// AÇÕES
+// ═══════════════════════════════════════
+function novaInspiracao() { iPens = next(iPens, PENSAMENTOS.length); renderPens(); }
+function novaOracao()     { iOracAb = next(iOracAb, ORACOES_AB.length); renderOracAb(); }
+function novaOracaoEnc()  { iOracEnc = next(iOracEnc, ORACOES_ENC.length); renderOracEnc(); }
+function novaLeitura()    { iLeit = next(iLeit, LEITURAS.length); renderLeit(); }
+function novaReflexao()   { iRfx = next(iRfx, REFLEXOES.length); renderRfx(); }
+function novasPerguntas() { iPergs = next(iPergs, PERGUNTAS.length); renderPergs(); }
+
+function salvar() {
+  localStorage.setItem('evl_nota', document.getElementById('anotacao').value);
+}
+
+function registrar() {
+  const h = JSON.parse(localStorage.getItem('evl_hist') || '[]');
+  h.push({ d: new Date().toLocaleDateString('pt-BR'), l: LEITURAS[iLeit].titulo });
+  localStorage.setItem('evl_hist', JSON.stringify(h));
+  renderHist();
+  const btn = document.getElementById('btn-reg');
+  btn.textContent = '✓  Evangelho registrado com amor!';
+  btn.classList.add('btn-ok');
+  setTimeout(() => {
+    btn.textContent = '✦  Registrar e encerrar';
+    btn.classList.remove('btn-ok');
+  }, 3500);
+}
+
+// ═══════════════════════════════════════
+// NAVEGAÇÃO
+// ═══════════════════════════════════════
+const PROG = [20, 40, 60, 80, 100];
+
+function ir(idx, btnClicado) {
+  // seções
+  document.querySelectorAll('.sec').forEach((s,i) => s.classList.toggle('on', i===idx));
+  // tabs
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('on', i===idx));
+  // footer
+  document.querySelectorAll('.fnav').forEach((f,i) => f.classList.toggle('on', i===idx));
+  // progress
+  document.getElementById('progBar').style.width = PROG[idx] + '%';
+  secAtual = idx;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════
+// START
+// ═══════════════════════════════════════
+init();
+
+// Liga o "porteiro" (service worker) para o app funcionar sem internet
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
+</script>
+</body>
+</html>
